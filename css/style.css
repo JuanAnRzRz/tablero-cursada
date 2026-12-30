@@ -97,10 +97,10 @@ a{
     border-radius: 999px;
     border: 2px solid var(--border-card);
     transition: all .2s ease-in;
+    cursor:pointer;
 }
 
 #filter button.active{
-   
     color: var(--text-primary);
     border-color: var(--border-accent);
 }
@@ -268,4 +268,71 @@ progress::-webkit-progress-value, progress::-moz-progress-bar{
     border: 1px solid var(--text-muted);
     color: var(--text-muted);
     background-color: color-mix(in srgb, var(--text-muted) 20%, transparent);
+}
+
+/*----Aside----*/
+
+aside{
+    position: fixed;
+    bottom: 0;
+    right: 30px;
+    min-width: 400px;
+    width: 20%;
+    background-color: var(--bg-surface);
+    border-radius: 15px 15px 0 0 ;
+    border: 2px solid var(--border-card);
+    border-bottom: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    transition: all .3s ease-in-out;
+}
+
+#aside{
+    padding: 10px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 15px;
+}
+
+.bar{
+    width: 100%;
+    height: fit-content;
+    padding: 5px;
+    border-bottom: 1px solid var(--border-hover);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bar button{
+    background: none;
+    border: 0;
+    font-size: 20px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+#prEntregas {
+    width: 100%;
+    flex: 0 0 var(--entregas-height);
+    min-height: 0;
+    overflow: hidden;
+    text-indent: 5px;
+    transition: flex-basis .3s ease-in-out;
+}
+
+#prEntregas > * {
+    min-height: 0;
+    overflow: hidden;
+}
+
+aside.desaparece #prEntregas {
+    flex-basis: 0;
+}
+
+aside.desaparece #aside {
+    gap: 0;
 }

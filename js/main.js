@@ -5,7 +5,16 @@ function seleccionarFiltro(boton) {
   botones.forEach(element => element.classList.remove('active'));
   boton.classList.add('active');
 }
-
+function aparecer(){
+  const aside= document.querySelector('aside');
+  const flecha=document.getElementById('flecha');
+  setTimeout(() => {
+    flecha.classList.toggle('fa-chevron-down')
+    flecha.classList.toggle('fa-chevron-up')
+  }, 300);
+  
+  aside.classList.toggle('desaparece')
+}
 fetch('js/materias.json')
   .then((response) => {
     if (!response.ok) {
@@ -26,6 +35,7 @@ fetch('js/materias.json')
 function renderizarTablero(materias) {
     let main=document.getElementById('materias');
     let header=document.getElementById('header');
+    let aside=document.getElementById('prEntregas');
     let en_curso=materias.filter(element=> element.estado ==="en_curso").length;
     let entregasP=materias.filter(element=>element.proxima_entrega!=null).length;
     let completas=materias.filter(element=> element.calificacion!=null).length
@@ -100,7 +110,27 @@ function renderizarTablero(materias) {
 
         }
         
-        `
+        `;
+        
         main.appendChild(div);
+    });
+
+    materias.filter(element=>element.proxima_entrega!=null).forEach(element =>{
+        let divAside=document.createElement('div')
+        divAside.innerHTML=`
+            <h4>${element.nombre}</h4>
+            <h4 style="color:var(--text-muted); font-size:15px">${element.proxima_entrega.fecha}</h4>
+        `;
+        divAside.style=`
+          margin-bottom:10px;
+          border-bottom:2px solid var(--border-card); 
+          width:100%
+        `
+        aside.appendChild(divAside)
+    }
+    )
+
+    requestAnimationFrame(() => {
+        aside.style.setProperty('--entregas-height', `${aside.scrollHeight}px`);
     });
 }
