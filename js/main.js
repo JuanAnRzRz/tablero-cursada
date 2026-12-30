@@ -1,5 +1,11 @@
 let materias = [];
 
+function seleccionarFiltro(boton) {
+  const botones = document.querySelectorAll('#filter button');
+  botones.forEach(element => element.classList.remove('active'));
+  boton.classList.add('active');
+}
+
 fetch('js/materias.json')
   .then((response) => {
     if (!response.ok) {
@@ -15,8 +21,21 @@ fetch('js/materias.json')
     console.error('Error cargando materias.json:', err);
   });
 
+
+
 function renderizarTablero(materias) {
     let main=document.getElementById('materias');
+    let header=document.getElementById('header');
+    let en_curso=materias.filter(element=> element.estado ==="en_curso").length;
+    let entregasP=materias.filter(element=>element.proxima_entrega!=null).length;
+    let completas=materias.filter(element=> element.calificacion!=null).length
+    header.innerHTML=`
+      <div>Total Materias: ${materias.length}</div>
+      <div>En Curso: ${en_curso}</div>
+      <div>Entregas Pendientes: ${entregasP}</div>
+      <div>Completadas: ${completas}</div>
+    `;
+    main.innerText="";
     materias.forEach(element => {
         let div=document.createElement('div');
         div.className='materia';
@@ -59,7 +78,7 @@ function renderizarTablero(materias) {
                 <h4>Progreso</h4>
                 <h4>${element.progreso}%</h4>
               </div>
-              <hr style="--progreso: ${element.progreso}%">
+              <progress value="${element.progreso}" max="100"></progress>
             </div>
           `
           :''

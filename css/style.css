@@ -76,7 +76,34 @@ a{
     linear-gradient(#131A2E, #131A2E) padding-box,
     linear-gradient(135deg, #00E5FF, #A855F7) border-box;
 }
+/*----Filter----*/
+#filter{
+    width: 100%;
+    height: 60px;
+    background-color: var(--bg-surface);
+    margin-top: 20px;
+    border: 2px solid var(--border-card);
+    border-radius: 999px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 10px;
+}
 
+#filter button{
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    padding: 10px;
+    border-radius: 999px;
+    border: 2px solid var(--border-card);
+    transition: all .2s ease-in;
+}
+
+#filter button.active{
+   
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+}
 /*----Main----*/
 
 main{
@@ -164,16 +191,15 @@ header div{
     display: flex;
     justify-content: space-between;
 }
-.prog hr{
+progress{
     width: 100%;
     height: 10px;
     border-radius: 999px;
-    background: linear-gradient(
-        to right,
-        var(--accent-cyan) var(--progreso),
-        var(--border-card) var(--progreso)
-    );
+    background-color: var(--border-card);
     border-color: transparent;
+}
+progress::-webkit-progress-value, progress::-moz-progress-bar{
+    background-color: #00E5FF;
 }
 
 .materia {

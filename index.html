@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="imgs/favi/othImg.jpeg" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
+    
 </head>
 <body>
     <nav>
@@ -25,16 +26,16 @@
 
     <main>
         <div id="main">
-            <header>
-                <div>Total Materias:</div>
-                <div>En Curso:</div>
-                <div>Entregas Pendientes:</div>
-                <div>Completadas:</div>
-            </header>
-            <div id="filter"></div>
-            <div id="materias">
-                
+            <header id="header"></header>
+
+            <div id="filter">
+                <button class="active" onclick="seleccionarFiltro(this); renderizarTablero(materias)">Todas</button>
+                <button onclick="seleccionarFiltro(this); renderizarTablero(materias.filter(element=>element.estado==='en_curso'))">En curso</button>
+                <button onclick="seleccionarFiltro(this); renderizarTablero(materias.filter(element=>element.estado==='pendiente'))">Pendiente</button>
+                <button onclick="seleccionarFiltro(this); renderizarTablero(materias.filter(element=>element.estado==='entregado'))">Completas</button>
             </div>
+            
+            <div id="materias"></div>
         </div>
     </main>
     <script src="js/main.js"></script>
