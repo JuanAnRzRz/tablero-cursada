@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "owner": "JuanAnRzRz",
+    "proyecto": "tablero-cursada",
+    "institucion": "FING - UdelaR",
+    "actualizado": "2026-12-22"
+  },
+  "materias": [
+    {
+      "id": "pim",
+      "codigo": "PIm",
+      "nombre": "Programación Imperativa",
+      "estado": "en_curso",
+      "prioridad": "alta",
+      "progreso": 65,
+      "proxima_entrega": {
+        "titulo": "Laboratorio 2",
+        "fecha": "2026-12-28T23:59:00-03:00"
+      },
+      "calificacion": null,
+      "enlaces": {
+        "eva": "https://eva.fing.edu.uy/",
+        "repo": "https://github.com/JuanAnRzRz/tablero-cursada"
+      },
+      "tags": ["Pascal", "fpc", "Git"]
+    },
+    {
+      "id": "gal1",
+      "codigo": "GAL1",
+      "nombre": "Geometría y Álgebra Lineal 1",
+      "estado": "en_curso",
+      "prioridad": "media",
+      "progreso": 40,
+      "proxima_entrega": {
+        "titulo": "Práctico 4",
+        "fecha": "2026-12-30T18:00:00-03:00"
+      },
+      "calificacion": null,
+      "enlaces": {
+        "eva": "https://eva.fing.edu.uy/",
+        "repo": null
+      },
+      "tags": ["Álgebra", "Geometría"]
+    },
+    {
+      "id": "cdiv",
+      "codigo": "CDIV",
+      "nombre": "Cálculo Diferencial e Integral en Una Variable",
+      "estado": "en_curso",
+      "prioridad": "alta",
+      "progreso": 50,
+      "proxima_entrega": {
+        "titulo": "Parcial 1",
+        "fecha": "2027-01-10T10:00:00-03:00"
+      },
+      "calificacion": null,
+      "enlaces": {
+        "eva": "https://eva.fing.edu.uy/",
+        "repo": null
+      },
+      "tags": ["Cálculo", "Análisis"]
+    },
+    {
+      "id": "introcomp",
+      "codigo": "IntroComp",
+      "nombre": "Introducción a la Computación",
+      "estado": "entregado",
+      "prioridad": "baja",
+      "progreso": 100,
+      "proxima_entrega": null,
+      "calificacion": "Aprobado",
+      "enlaces": {
+        "eva": "https://eva.fing.edu.uy/",
+        "repo": null
+      },
+      "tags": ["Fundamentos", "Linux"]
+    },
+    {
+      "id": "herr-model",
+      "codigo": "HerrModel",
+      "nombre": "Herramientas de Modelización y Análisis",
+      "estado": "pendiente",
+      "prioridad": "media",
+      "progreso": 0,
+      "proxima_entrega": {
+        "titulo": "Inicio de cursada",
+        "fecha": "2027-03-10T09:00:00-03:00"
+      },
+      "calificacion": null,
+      "enlaces": {
+        "eva": "https://eva.fing.edu.uy/",
+        "repo": null
+      },
+      "tags": ["Modelización"]
+    }
+  ]
+}
