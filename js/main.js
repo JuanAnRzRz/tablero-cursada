@@ -5,6 +5,7 @@ function seleccionarFiltro(boton) {
   botones.forEach(element => element.classList.remove('active'));
   boton.classList.add('active');
 }
+
 function aparecer(){
   const aside= document.querySelector('aside');
   const flecha=document.getElementById('flecha');
@@ -12,23 +13,47 @@ function aparecer(){
     flecha.classList.toggle('fa-chevron-down')
     flecha.classList.toggle('fa-chevron-up')
   }, 300);
-  
+
+  if(flecha.classList.contains('fa-chevron-up')){
+    localStorage.setItem('pliegue', 'a')
+  }else{
+    localStorage.setItem('pliegue', 'b')
+  }
+
   aside.classList.toggle('desaparece')
 }
-fetch('js/materias.json')
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    return response.json();
-  })
+
+function formatearFecha(isoString) {
+  if (!isoString) return '';
+  const fecha = new Date(isoString);
+  if (Number.isNaN(fecha.getTime())) return isoString;
+
+  return new Intl.DateTimeFormat('es-UY', {
+    day: '2-digit',
+    month: '2-digit',
+    year:'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'America/Montevideo',
+  }).format(fecha);
+}
+
+cargarMateriasDesdeSupabase()
   .then((data) => {
-    materias = data.materias;
+    materias = data;
     renderizarTablero(materias);
   })
   .catch((err) => {
     console.error('Error cargando materias.json:', err);
-  });
+  })
+  .finally(() => {
+    const loader = document.getElementById('loading');
+    if (loader) {
+      loader.style.display="none";
+    }
+  })
+  ;
 
 
 
@@ -46,6 +71,7 @@ function renderizarTablero(materias) {
       <div>Completadas: ${completas}</div>
     `;
     main.innerText="";
+    aside.innerText="";
     materias.forEach(element => {
         let div=document.createElement('div');
         div.className='materia';
@@ -75,7 +101,7 @@ function renderizarTablero(materias) {
           <div class="est">
             <div>
               <h5>${entrega.titulo}</h5>
-              <h5 class="timeline-date">${entrega.fecha}</h5>
+              <h5 class="timeline-date">${formatearFecha(entrega.fecha)}</h5>
             </div>
             <h6 class="estado ${element.prioridad}">${element.prioridad.toUpperCase()}</h6>
           </div>
@@ -97,11 +123,11 @@ function renderizarTablero(materias) {
         ${element.enlaces ? `
             <div class="enlaces">
               ${element.enlaces.eva 
-                ? `<a href="${element.enlaces.eva}"><i class="fa-solid fa-link"></i> Acceso a eva</a>`
+                ? `<a href="${element.enlaces.eva}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i> Acceso a eva</a>`
                 : ''
               }
               ${element.enlaces.repo 
-                ? `<a href="${element.enlaces.repo}">Repositorio</a>`
+                ? `<a href="${element.enlaces.repo}" target="_blank" rel="noopener noreferrer">Repositorio</a>`
                 : ''
               }
             </div>
@@ -119,7 +145,7 @@ function renderizarTablero(materias) {
         let divAside=document.createElement('div')
         divAside.innerHTML=`
             <h4>${element.nombre}</h4>
-            <h4 style="color:var(--text-muted); font-size:15px">${element.proxima_entrega.fecha}</h4>
+            <h4 style="color:var(--text-muted); font-size:15px">${formatearFecha(element.proxima_entrega.fecha)}</h4>
         `;
         divAside.style=`
           margin-bottom:10px;
@@ -134,3 +160,5 @@ function renderizarTablero(materias) {
         aside.style.setProperty('--entregas-height', `${aside.scrollHeight}px`);
     });
 }
+
+if(localStorage.getItem('pliegue')==='b'){aparecer()};

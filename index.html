@@ -13,11 +13,12 @@
     
 </head>
 <body>
+    <div id="loading"> <span id="load"></span></div>
     <nav>
         <div id="nav">
-            <h3><b>&ltJ&gt</b> Tablero de Cursada • JuanAnRzRz</h3>
+            <h3><b>&lt;J&gt;</b> Tablero de Cursada • JuanAnRzRz</h3>
             <div id="nav_sub">
-                <a download="./js/materias.json">Exportar JSON</a>
+                <a download="materias.json" href="js/materias.json">Exportar JSON</a>
                 <a href="https://github.com/JuanAnRzRz/tablero-cursada">Ver Codigo (GitHub)</a>
                 <a id="addMat" href="">Agregar materia</a>
             </div>
@@ -46,6 +47,8 @@
             </div>
         </div>
     </aside>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/db.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
